@@ -77,3 +77,85 @@ ERROR: build step 0 "gcr.io/cloud-builders/docker" failed: step exited with non-
 @hyperframes/core build:hyperframes-runtime:modular: 
 @hyperframes/core build:hyperframes-runtime:modular: Node.js v22.23.1
 @hyperframes/core build:hyperframes-runtime:modular: Exited with code 1
+
+--------------------------------------------------------------------------------
+
+===== Layer 3 — build stage (manifests AND package sources all supplied) =====
+# The step 'bun run --filter @hyperframes/core build:hyperframes-runtime:modular'
+# now fails with 56 esbuild errors, all one shape: the workspace packages'
+# exports route the node condition to built ./dist/*.js files that no
+# Dockerfile step ever builds. Representative errors:
+
+✘ [ERROR] Could not resolve "@hyperframes/lint"
+
+    src/services/hyperframeLint.ts:3:62:
+      3 │ ...perframeHtml, type HyperframeLintResult } from "@hyperframes/lint";
+        ╵                                                   ~~~~~~~~~~~~~~~~~~~
+
+  The module "./dist/index.js" was not found on the file system:
+
+    node_modules/@hyperframes/lint/package.json:20:14:
+      20 │       "node": "./dist/index.js",
+         ╵               ~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@hyperframes/lint" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+✘ [ERROR] Could not resolve "@hyperframes/parsers"
+
+    ../core/src/index.ts:94:7:
+      94 │ } from "@hyperframes/parsers";
+         ╵        ~~~~~~~~~~~~~~~~~~~~~~
+
+  The module "./dist/index.js" was not found on the file system:
+
+    ../core/node_modules/@hyperframes/parsers/package.json:20:14:
+      20 │       "node": "./dist/index.js",
+         ╵               ~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@hyperframes/parsers" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+✘ [ERROR] Could not resolve "@hyperframes/core/compiler"
+
+    src/services/fileServer.ts:18:64:
+      18 │ ...dStart, injectScriptsIntoHtml } from "@hyperframes/core/compiler";
+         ╵                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  The module "./dist/compiler/index.js" was not found on the file system:
+
+    node_modules/@hyperframes/core/package.json:75:14:
+      75 │       "node": "./dist/compiler/index.js",
+         ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@hyperframes/core/compiler" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+✘ [ERROR] Could not resolve "@hyperframes/parsers/asset-paths"
+
+    ../core/src/compiler/rewriteSubCompPaths.ts:7:7:
+      7 │ } from "@hyperframes/parsers/asset-paths";
+        ╵        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  The module "./dist/assets.js" was not found on the file system:
+
+    ../core/node_modules/@hyperframes/parsers/package.json:75:14:
+      75 │       "node": "./dist/assets.js",
+         ╵               ~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@hyperframes/parsers/asset-paths" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+✘ [ERROR] Could not resolve "@hyperframes/core/fonts/aliases"
+
+
+[... 52 more of the same shape. All 11 distinct unresolved specifiers:
+  @hyperframes/parsers  (+ /asset-paths, /slideshow, /sub-composition-validity)
+  @hyperframes/lint
+  @hyperframes/studio-server/manual-edits-render-script
+  @hyperframes/core/compiler            (core's own dist self-references)
+  @hyperframes/core/fonts/aliases
+  @hyperframes/core/fonts/system-locator
+  @hyperframes/core/media-volume-envelope
+  @hyperframes/core/runtime/position-edits-render ]
+
+error: script "build" exited with code 1
+The command '/bin/sh -c bun run --filter @hyperframes/core build:hyperframes-runtime:modular     && (cd packages/producer && bunx tsx scripts/generate-font-data.ts)     && bun run --cwd packages/producer build     && bun run --cwd packages/gcp-cloud-run build' returned a non-zero code: 1
+ERROR
+ERROR: build step 0 "gcr.io/cloud-builders/docker" failed: step exited with non-zero status: 1

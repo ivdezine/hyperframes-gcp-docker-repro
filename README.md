@@ -111,6 +111,9 @@ All three lists need to catch up with the workspace:
    (`engine` because the Dockerfile builds `producer` next, and the root
    script builds `engine` before `producer`.)
 
+**Verified:** with all three fixes applied, the `v0.7.60` image builds and
+pushes successfully (Cloud Build, E2_HIGHCPU_8, 5m04s).
+
 Longer-term: generate the COPY blocks and the build-step list from
 `packages/*` (or CI-check them against the workspace) so none of the three
 can drift again.

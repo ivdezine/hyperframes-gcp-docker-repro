@@ -1,0 +1,79 @@
+===== Layer 1 — install stage (unmodified Dockerfile) =====
+error: Workspace dependency "@hyperframes/sdk" not found
+Searched in "./*"
+Workspace documentation: https://bun.com/docs/install/workspaces
+
+error: Workspace dependency "@hyperframes/studio-server" not found
+Searched in "./*"
+Workspace documentation: https://bun.com/docs/install/workspaces
+
+error: @hyperframes/lint@workspace:* failed to resolve
+error: @hyperframes/parsers@workspace:* failed to resolve
+error: @hyperframes/studio-server@workspace:* failed to resolve
+error: @hyperframes/parsers@workspace:* failed to resolve
+error: @hyperframes/sdk@workspace:* failed to resolve
+error: @hyperframes/studio-server@workspace:* failed to resolve
+error: @hyperframes/lint@workspace:^ failed to resolve
+error: @hyperframes/parsers@workspace:^ failed to resolve
+error: @hyperframes/studio-server@workspace:^ failed to resolve
+error: @hyperframes/lint@workspace:* failed to resolve
+error: @hyperframes/studio-server@workspace:* failed to resolve
+The command '/bin/sh -c bun install --frozen-lockfile' returned a non-zero code: 1
+ERROR
+ERROR: build step 0 "gcr.io/cloud-builders/docker" failed: step exited with non-zero status: 1
+
+--------------------------------------------------------------------------------
+
+===== Layer 2 — build stage (after supplying the five missing manifests) =====
+@hyperframes/core build:hyperframes-runtime:modular:             namespace: '',
+@hyperframes/core build:hyperframes-runtime:modular:             suggestion: ''
+@hyperframes/core build:hyperframes-runtime:modular:           },
+@hyperframes/core build:hyperframes-runtime:modular:           text: 'The module "./src/slideshow/index.ts" was not found on the file system:'
+@hyperframes/core build:hyperframes-runtime:modular:         },
+@hyperframes/core build:hyperframes-runtime:modular:         {
+@hyperframes/core build:hyperframes-runtime:modular:           location: null,
+@hyperframes/core build:hyperframes-runtime:modular:           text: 'You can mark the path "@hyperframes/parsers/slideshow" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.'
+@hyperframes/core build:hyperframes-runtime:modular:         }
+@hyperframes/core build:hyperframes-runtime:modular:       ],
+@hyperframes/core build:hyperframes-runtime:modular:       pluginName: '',
+@hyperframes/core build:hyperframes-runtime:modular:       text: 'Could not resolve "@hyperframes/parsers/slideshow"'
+@hyperframes/core build:hyperframes-runtime:modular:     },
+@hyperframes/core build:hyperframes-runtime:modular:     {
+@hyperframes/core build:hyperframes-runtime:modular:       detail: undefined,
+@hyperframes/core build:hyperframes-runtime:modular:       id: '',
+@hyperframes/core build:hyperframes-runtime:modular:       location: {
+@hyperframes/core build:hyperframes-runtime:modular:         column: 14,
+@hyperframes/core build:hyperframes-runtime:modular:         file: 'src/studio-api/helpers/draftMarkers.ts',
+@hyperframes/core build:hyperframes-runtime:modular:         length: 42,
+@hyperframes/core build:hyperframes-runtime:modular:         line: 2,
+@hyperframes/core build:hyperframes-runtime:modular:         lineText: 'export * from "@hyperframes/studio-server/draft-markers";',
+@hyperframes/core build:hyperframes-runtime:modular:         namespace: '',
+@hyperframes/core build:hyperframes-runtime:modular:         suggestion: ''
+@hyperframes/core build:hyperframes-runtime:modular:       },
+@hyperframes/core build:hyperframes-runtime:modular:       notes: [
+@hyperframes/core build:hyperframes-runtime:modular:         {
+@hyperframes/core build:hyperframes-runtime:modular:           location: {
+@hyperframes/core build:hyperframes-runtime:modular:             column: 16,
+@hyperframes/core build:hyperframes-runtime:modular:             file: 'node_modules/@hyperframes/studio-server/package.json',
+@hyperframes/core build:hyperframes-runtime:modular:             length: 31,
+@hyperframes/core build:hyperframes-runtime:modular:             line: 45,
+@hyperframes/core build:hyperframes-runtime:modular:             lineText: '      "import": "./src/helpers/draftMarkers.ts",',
+@hyperframes/core build:hyperframes-runtime:modular:             namespace: '',
+@hyperframes/core build:hyperframes-runtime:modular:             suggestion: ''
+@hyperframes/core build:hyperframes-runtime:modular:           },
+@hyperframes/core build:hyperframes-runtime:modular:           text: 'The module "./src/helpers/draftMarkers.ts" was not found on the file system:'
+@hyperframes/core build:hyperframes-runtime:modular:         },
+@hyperframes/core build:hyperframes-runtime:modular:         {
+@hyperframes/core build:hyperframes-runtime:modular:           location: null,
+@hyperframes/core build:hyperframes-runtime:modular:           text: 'You can mark the path "@hyperframes/studio-server/draft-markers" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.'
+@hyperframes/core build:hyperframes-runtime:modular:         }
+@hyperframes/core build:hyperframes-runtime:modular:       ],
+@hyperframes/core build:hyperframes-runtime:modular:       pluginName: '',
+@hyperframes/core build:hyperframes-runtime:modular:       text: 'Could not resolve "@hyperframes/studio-server/draft-markers"'
+@hyperframes/core build:hyperframes-runtime:modular:     }
+@hyperframes/core build:hyperframes-runtime:modular:   ],
+@hyperframes/core build:hyperframes-runtime:modular:   warnings: []
+@hyperframes/core build:hyperframes-runtime:modular: }
+@hyperframes/core build:hyperframes-runtime:modular: 
+@hyperframes/core build:hyperframes-runtime:modular: Node.js v22.23.1
+@hyperframes/core build:hyperframes-runtime:modular: Exited with code 1
